@@ -1,0 +1,50 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Intel 8051), page 1.
+Hexadecimal [24-Bits]
+
+
+
+                                      1 .module bubble_sort_8bit
+                                      2 
+                                      3 .area CODE (ABS)
+      000000                          4 .org 0x0000
+                                      5 
+      000000                          6 start:
+      000000 75 30 B6         [24]    7     mov 0x30,#0xB6
+      000003 75 31 3A         [24]    8     mov 0x31,#0x3A
+      000006 75 32 0F         [24]    9     mov 0x32,#0x0F
+      000009 75 33 C4         [24]   10     mov 0x33,#0xC4
+      00000C 75 34 55         [24]   11     mov 0x34,#0x55
+      00000F 75 35 91         [24]   12     mov 0x35,#0x91
+      000012 75 36 08         [24]   13     mov 0x36,#0x08
+      000015 75 37 7D         [24]   14     mov 0x37,#0x7D
+                                     15 
+      000018 7F 07            [12]   16     mov r7,#0x07
+                                     17 
+      00001A                         18 outer:
+      00001A 78 30            [12]   19     mov r0,#0x30
+      00001C 7E 07            [12]   20     mov r6,#0x07
+                                     21 
+      00001E                         22 inner:
+      00001E E6               [12]   23     mov a,@r0
+      00001F F5 F0            [12]   24     mov b,a
+      000021 08               [12]   25     inc r0
+      000022 E6               [12]   26     mov a,@r0
+      000023 FD               [12]   27     mov r5,a
+                                     28 
+      000024 C3               [12]   29     clr c
+      000025 95 F0            [12]   30     subb a,b
+      000027 50 07            [24]   31     jnc noswap
+                                     32 
+      000029 E5 F0            [12]   33     mov a,b
+      00002B F6               [12]   34     mov @r0,a
+      00002C 18               [12]   35     dec r0
+      00002D ED               [12]   36     mov a,r5
+      00002E F6               [12]   37     mov @r0,a
+      00002F 08               [12]   38     inc r0
+                                     39 
+      000030                         40 noswap:
+      000030 DE EC            [24]   41     djnz r6,inner
+      000032 DF E6            [24]   42     djnz r7,outer
+                                     43 
+      000034                         44 done:
+      000034 80 FE            [24]   45     sjmp done

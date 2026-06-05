@@ -1,0 +1,7 @@
+Platform: Oregano 8051
+Program: Bubble Sort 8-bit Binary
+Input Data: B6, 3A, 0F, C4, 55, 91, 08, 7D
+Output Expected: 08, 0F, 3A, 55, 7D, 91, B6, C4
+Memory Address: Internal RAM 30H - 37H
+Assembler: SDCC sdas8051
+Output File: bubble_sort_8bit.hex
